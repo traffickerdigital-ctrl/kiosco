@@ -1,7 +1,7 @@
 /* Service worker: funciona sin conexión.
    Cuando cambie data.js u otros archivos, suba el número de VERSION. */
-const VERSION = 'kiosco-v3';
-const APP = ['./', './index.html', './data.js', './qr.js', './lib/fuse.basic.min.js', './img/logo-blue.png', './img/logo-white.png', './img/aguila.png', './manifest.webmanifest',
+const VERSION = 'kiosco-v4';
+const APP = ['./', './index.html', './config.js', './data.js', './qr.js', './lib/fuse.basic.min.js', './img/logo-blue.png', './img/logo-white.png', './img/aguila.png', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-192.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

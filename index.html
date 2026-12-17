@@ -222,11 +222,111 @@ nav.bot .sm{padding:0 1rem;font-size:.95rem;background:none;border:2px solid var
 @keyframes f{from{opacity:0;transform:translateY(.6rem)}}
 @media(prefers-reduced-motion:reduce){.fade{animation:none}.tile,.q{transition:none}}
 @media(max-width:700px){.brand span{display:none}.logo{height:2.7rem}#clock span{display:none}nav.bot button span{display:none}nav.bot button{padding:0 1.1rem}.qr svg{width:7rem;height:7rem}.hero::after{opacity:.06}.sbox .go{display:none}}
+
+/* ===== Estilo moderno: degradados, vidrio y sombras suaves ===== */
+:root{--grad:linear-gradient(135deg,#0a74d6 0%,#0055a3 45%,#002d62 100%);--grad2:linear-gradient(135deg,#27b4f2 0%,#0062bd 100%);
+  --glow:0 .7rem 1.8rem -.7rem rgb(0 85 163/.45);--sh:0 1px 2px rgb(0 40 90/.06),0 .8rem 2rem -1rem rgb(0 60 130/.22)}
+body{background:radial-gradient(70rem 34rem at 100% 0%,light-dark(#dcebfb,#0b2c55) 0%,transparent 60%),radial-gradient(60rem 30rem at 0% 100%,light-dark(#e8f3ff,#071f40) 0%,transparent 60%),var(--bg);background-attachment:fixed}
+header{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);position:sticky;top:0;z-index:6}
+.hero,.spanel{background:radial-gradient(55rem 28rem at 88% -20%,rgb(39 180 242/.65),transparent 62%),radial-gradient(45rem 30rem at -5% 120%,rgb(0 25 70/.75),transparent 60%),var(--grad)}
+.hero{border-radius:0 0 2.2rem 2.2rem;box-shadow:0 1.4rem 3rem -1.6rem rgb(0 50 110/.6)}
+.hero::before{content:"";position:absolute;inset:auto auto -9rem 35%;width:26rem;height:26rem;border-radius:50%;background:radial-gradient(circle,rgb(39 180 242/.35),transparent 65%);filter:blur(10px);animation:float 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes float{to{transform:translate(8rem,-3rem) scale(1.15)}}
+.hero h1 em,.spanel h1 em{background:linear-gradient(90deg,#9fdcff,#e6f6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sbox{border-radius:1.4rem;box-shadow:0 0 0 .45rem rgb(255 255 255/.16),0 1rem 2.4rem -1rem rgb(0 10 40/.6)}
+.sbox .go,.empty .acts button{background:var(--grad2);box-shadow:var(--glow)}
+.pop button,.quick button{background:rgb(255 255 255/.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgb(255 255 255/.28)}
+.tile,.q,.card,.cost,.r{border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(160deg,light-dark(#ffffff,#2a5a92),var(--line)) border-box;box-shadow:var(--sh);border-radius:1.4rem}
+.tile:active,.q:active,.r:active,.r.best{background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad2) border-box}
+.r.best{border-width:2px}
+.tile .ico,.r.best .n,ol.steps li::before{background:var(--grad2);color:#fff;box-shadow:var(--glow)}
+.tile.hl{background:radial-gradient(20rem 10rem at 100% 0%,rgb(39 180 242/.55),transparent 70%),var(--grad);color:#fff;box-shadow:var(--glow)}
+.tile.hl .ico{background:rgb(255 255 255/.18);box-shadow:none}
+.tile{transition:transform .15s,box-shadow .15s}
+@media(hover:hover){.tile:hover,.q:hover,.r:hover{transform:translateY(-2px);box-shadow:0 1.2rem 2.4rem -1.2rem rgb(0 60 130/.35)}}
+.r .n,.contact .ico{background:var(--soft)}
+.contact .ico{background:var(--grad2);color:#fff}
+.vhead h1{background:linear-gradient(90deg,var(--ink),var(--link));-webkit-background-clip:text;background-clip:text;color:transparent}
+.price b,.cost b,.rcost b{background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nota{background:linear-gradient(90deg,var(--soft),transparent);border-left-color:#27b4f2}
+.kb button{border-radius:.8rem;box-shadow:0 3px 0 rgb(0 20 60/.35)}
+nav.bot{background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+nav.bot button{border-radius:1.1rem}
+nav.bot button.pri{background:var(--grad2);box-shadow:var(--glow)}
+nav.bot .star{background:linear-gradient(135deg,#ffcf4a,#ff9f1c);color:#3b2400;box-shadow:0 .7rem 1.6rem -.7rem rgb(255 150 0/.6)}
+#idle{background:radial-gradient(40rem 30rem at 50% 30%,rgb(39 180 242/.35),transparent),rgb(0 30 70/.92);backdrop-filter:blur(6px)}
+
+
+/* ===== Pedir ayuda ===== */
+.needhelp{display:flex;align-items:center;gap:1rem 1.5rem;flex-wrap:wrap;margin-top:1.6rem;border-radius:1.4rem;padding:1.2rem 1.4rem;background:var(--card);box-shadow:var(--sh);border:1px dashed var(--line)}
+.needhelp>svg{width:2.6rem;height:2.6rem;color:var(--link);flex:none}
+.needhelp div{flex:1 1 16rem}
+.needhelp b{display:block;font-size:1.2rem}
+.needhelp span{color:var(--mute)}
+.needhelp button,.hbtn{display:inline-flex;align-items:center;gap:.5rem;background:var(--grad2);color:#fff;border-radius:1rem;padding:.8rem 1.4rem;min-height:3.4rem;font-weight:700;font-size:1.05rem;box-shadow:var(--glow);text-decoration:none}
+.help{margin-top:1.6rem;border-radius:1.8rem;padding:clamp(1.3rem,3vw,2.2rem);color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(40rem 20rem at 100% 0%,rgb(39 180 242/.55),transparent 65%),radial-gradient(30rem 20rem at 0% 100%,rgb(0 25 70/.7),transparent 60%),var(--grad);box-shadow:var(--glow)}
+.help .lbl{display:inline-block;background:rgb(255 255 255/.16);border-radius:2rem;padding:.3rem .9rem;font-weight:700;font-size:.85rem}
+.help h2{font-size:clamp(1.8rem,2.6vw,2.6rem);line-height:1.05;margin:.7rem 0 .4rem}
+.help>p{margin:0 0 1.4rem;font-size:1.1rem;opacity:.92;max-width:48ch}
+.hcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+.hc{background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:1.4rem;padding:1.3rem;display:flex;flex-direction:column;gap:.35rem}
+.hc .hi{width:3rem;height:3rem;border-radius:.9rem;background:#fff;color:var(--brand);display:grid;place-items:center;margin-bottom:.4rem}
+.hc small{font-weight:700;opacity:.85;font-size:.95rem}
+.hc b{font-size:1.55rem;line-height:1.15;overflow-wrap:anywhere}
+.hc b.mail{font-size:1.15rem}
+.hc p{margin:0 0 .6rem;opacity:.9;font-size:.98rem;line-height:1.4}
+.hc .row{display:flex;align-items:center;gap:1rem;margin-top:auto;flex-wrap:wrap}
+.hc .hbtn{background:#fff;color:var(--brand);box-shadow:none}
+.hc .qrs{display:flex;align-items:center;gap:.7rem;font-size:.85rem;opacity:.95}
+.hc .qrs svg{width:5.5rem;height:5.5rem;border-radius:.5rem}
+/* ===== Calificaciones ===== */
+.rate{margin-top:1.6rem;border-radius:1.4rem;padding:1.3rem 1.5rem;display:flex;align-items:center;gap:1rem 2rem;flex-wrap:wrap;color:#fff;
+  background:radial-gradient(30rem 12rem at 100% 0%,rgb(39 180 242/.5),transparent 70%),var(--grad);box-shadow:var(--glow)}
+.rate>b{font-size:1.3rem;flex:1 1 16rem}
+.rate>div{display:flex;gap:.8rem;flex-wrap:wrap}
+.rate button{display:flex;align-items:center;gap:.6rem;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.35);border-radius:1rem;padding:.8rem 1.4rem;min-height:3.6rem;font-weight:700;font-size:1.1rem;backdrop-filter:blur(8px)}
+.rate button:active,.rate button.yes{background:#fff;color:var(--brand)}
+.rate p{margin:0;flex:1 1 20rem;font-size:1.05rem;opacity:.95}
+#rateM{position:fixed;inset:0;z-index:25;display:grid;place-items:center;padding:1.5rem;background:rgb(0 25 60/.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#rateM .box{position:relative;width:min(56rem,100%);border-radius:2rem;padding:2.2rem clamp(1.2rem,3vw,2.6rem);text-align:center;background:var(--card);box-shadow:0 2rem 4rem -1rem rgb(0 20 60/.5);overflow:hidden}
+#rateM .box::before{content:"";position:absolute;inset:0 0 auto;height:.5rem;background:linear-gradient(90deg,#e5484d,#f59e0b,#facc15,#4ade80,#16a34a)}
+#rateM h2{font-size:clamp(1.6rem,2.4vw,2.3rem);line-height:1.1;margin:0 0 .4rem}
+#rateM p{color:var(--mute);margin:0 0 1.6rem;font-size:1.05rem}
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8rem}
+.faces button{display:grid;justify-items:center;gap:.5rem;padding:1rem .3rem;border-radius:1.2rem;background:var(--soft);font-weight:700;font-size:.95rem;transition:transform .15s}
+.faces button:active,.faces button.on{transform:scale(1.08);background:var(--grad2);color:#fff}
+.faces svg{width:min(5.2rem,14vw);height:auto}
+#rateM .x{position:absolute;top:1rem;right:1rem;width:3rem;height:3rem;border-radius:1rem;background:var(--soft);display:grid;place-items:center}
+#rateM .ok{font-size:1.3rem;font-weight:700;padding:1rem 0}
+
+/* ===== Resultados ===== */
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:1rem;margin-top:1.4rem}
+.kpi{border-radius:1.4rem;padding:1.3rem 1.4rem;background:var(--card);box-shadow:var(--sh)}
+.kpi small{color:var(--mute);font-size:.9rem;display:block}
+.kpi b{font-size:2.6rem;line-height:1.1;display:block;background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi span{color:var(--mute);font-size:.9rem}
+.dist{display:grid;gap:.6rem;margin-top:.4rem}
+.dist div{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 3rem;gap:.8rem;align-items:center;font-size:.95rem}
+.dist i{display:block;height:1rem;border-radius:1rem;background:var(--soft);overflow:hidden}
+.dist i em{display:block;height:100%;border-radius:1rem}
+.dist b{text-align:right;font-variant-numeric:tabular-nums}
+table.t{width:100%;border-collapse:collapse;font-size:1rem}
+table.t th{white-space:nowrap;text-align:left;color:var(--mute);font-weight:600;font-size:.85rem;padding:.5rem .6rem;border-bottom:1px solid var(--line)}
+table.t td{padding:.7rem .6rem;border-bottom:1px solid var(--line);vertical-align:middle}
+table.t td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pct{display:inline-block;min-width:3.6rem;text-align:center;border-radius:2rem;padding:.15rem .6rem;font-weight:700;font-size:.9rem;color:#fff}
+.acts2{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+.acts2 button{background:var(--grad2);color:#fff;border-radius:1rem;padding:.8rem 1.3rem;font-weight:700;min-height:3.4rem;box-shadow:var(--glow)}
+.acts2 button.ghost{background:var(--soft);color:var(--chip);box-shadow:none}
+.src{display:inline-flex;align-items:center;gap:.5rem;background:var(--soft);color:var(--chip);border-radius:2rem;padding:.35rem .9rem;font-size:.9rem;font-weight:600;margin-top:.6rem}
+@media(prefers-reduced-motion:reduce){.hero::before{animation:none}.faces button{transition:none}}
+@media(max-width:700px){nav.bot .star span{display:none}.faces{gap:.4rem}.faces button{font-size:.75rem;padding:.7rem .1rem}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <div class="brand">
+  <div class="brand" id="brand" title="Mantén presionado 3 s para ver resultados">
     <img class="logo lg-b" src="img/logo-blue.png" alt="Centro INCA" width="732" height="301">
     <img class="logo lg-w" src="img/logo-white.png" alt="Centro INCA" width="732" height="301">
     <span>Secretaría Académica<small>Autoservicio para estudiantes</small></span>
@@ -240,12 +340,18 @@ nav.bot .sm{padding:0 1rem;font-size:.95rem;background:none;border:2px solid var
   <button id="bBack" class="pri" hidden><svg class="i"><use href="#i-back"/></svg><span>Atrás</span></button>
   <button id="bHome" hidden><svg class="i"><use href="#i-home"/></svg><span>Inicio</span></button>
   <button id="bSearch"><svg class="i"><use href="#i-search"/></svg><span>Buscar</span></button>
+  <button id="bRate" class="star"><svg class="i"><use href="#i-star"/></svg><span>Califica el kiosco</span></button>
   <div class="sp"></div>
   <button id="bInstall" class="sm" hidden><svg class="i"><use href="#i-install"/></svg><span>Instalar app</span></button>
   <button id="bFull" class="sm" title="Pantalla completa"><svg class="i"><use href="#i-full"/></svg><span>Pantalla completa</span></button>
 </div></nav>
 
 <div id="idle" hidden><div class="box"><h2>¿Sigues ahí?</h2><p>Por privacidad, la pantalla volverá al inicio en</p><div class="n" id="idleN">10</div><button id="idleOk">Sí, sigo aquí</button></div></div>
+
+<div id="rateM" hidden role="dialog" aria-modal="true" aria-labelledby="rateT"><div class="box">
+  <button class="x" id="rateX" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+  <div id="rateIn"></div>
+</div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
@@ -267,9 +373,14 @@ nav.bot .sm{padding:0 1rem;font-size:.95rem;background:none;border:2px solid var
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
   <symbol id="i-del" viewBox="0 0 24 24"><path d="M21 5H9l-7 7 7 7h12zM17 9l-6 6M11 9l6 6"/></symbol>
   <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M17 14V3h4v11zM17 14l-4 8a3 3 0 0 1-3-3v-4H4.5a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 5.9 3H17"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 17V11M13 17V7M18 17v-4"/></symbol>
   <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></symbol>
 </svg>
 
+<script src="config.js"></script>
 <script src="data.js"></script>
 <script src="qr.js"></script>
 <script src="lib/fuse.basic.min.js"></script>
@@ -300,7 +411,7 @@ function home() {
       <div class="pop"><small>Lo más consultado</small>${pop.map(id => `<button data-go="p-${id}">${pOf(id).q}</button>`).join('')}</div>
     </div></section>
     <div class="wrap fade"><h2 class="sec">Elige un tema</h2>
-    <div class="grid">${CATEGORIAS.map(c => `<button class="tile${c.vista ? ' hl' : ''}" data-go="${c.vista || 'cat-' + c.id}"><div class="ico">${ic(c.ic)}</div><div><b>${c.t}</b><span>${c.d}</span></div></button>`).join('')}</div></div>`;
+    <div class="grid">${CATEGORIAS.map(c => `<button class="tile${c.vista ? ' hl' : ''}" data-go="${c.vista || 'cat-' + c.id}"><div class="ico">${ic(c.ic)}</div><div><b>${c.t}</b><span>${c.d}</span></div></button>`).join('')}</div>${pedirAyuda()}</div>`;
 }
 
 function crumb(items) {
@@ -329,6 +440,8 @@ function pregunta(id) {
   return `<div class="wrap fade"><div class="vhead">${crumb([[c.t, 'cat-' + c.id]])}<h1>${p.q}</h1></div>
     <div class="ans"><div class="card">${pasos}${a}${p.nota ? `<div class="nota">${p.nota}</div>` : ''}</div>
     ${side ? `<div class="side">${side}</div>` : ''}</div>
+    ${rateCard(p)}
+    ${pedirAyuda()}
     ${otras.length ? `<div class="more"><h2 class="sec">Otras preguntas de ${c.t.toLowerCase()}</h2><div class="qlist">${otras.map(qBtn).join('')}</div></div>` : ''}</div>`;
 }
 
@@ -338,6 +451,17 @@ function costos() {
   return `<div class="wrap fade"><div class="vhead">${crumb([['Costos 2027']])}<h1>Costos educativos 2027</h1></div>
     <div class="costs">${list.map(c => `<div class="cost"><div><span>${c.n}</span><b>${peso(c.v)}</b></div><div class="bar"><i style="width:${Math.max(3, c.v / max * 100).toFixed(1)}%"></i></div></div>`).join('')}</div>
     <p class="fine">Valores académicos y administrativos ajustados para el año 2027.</p></div>`;
+}
+
+
+/* ---------- Pedir ayuda ---------- */
+const pedirAyuda = () => `<div class="needhelp">${ic('phone')}<div><b>¿No encontraste lo que buscabas?</b><span>Te ayudamos a comunicarte con el área indicada.</span></div><button data-go="ayuda">Pedir ayuda</button></div>`;
+const ayudaSec = () => `<section class="help"><span class="lbl">Estamos para ayudarte</span><h2>¿Necesitas orientación?</h2>
+  <p>Comunícate directamente con el área indicada si tu caso requiere una revisión personal.</p>
+  <div class="hcards">${AYUDA.map(a => `<div class="hc"><span class="hi">${ic(a.ic)}</span><small>${a.t}</small><b${a.href.startsWith('mailto') ? ' class="mail"' : ''}>${a.v.replace('@', '@<wbr>')}</b><p>${a.s}</p>
+    <div class="row"><a class="hbtn" href="${a.href}">${a.btn} ↗</a>${BIG.matches && QR[a.href] ? `<span class="qrs">${QR[a.href]}Escanea con tu celular</span>` : ''}</div></div>`).join('')}</div></section>`;
+function ayuda() {
+  return `<div class="wrap fade"><div class="vhead">${crumb([['Pedir ayuda']])}<h1>Pedir ayuda</h1></div>${ayudaSec()}</div>`;
 }
 
 function contacto() {
@@ -351,7 +475,8 @@ function contacto() {
     ['pin', 'Dónde estamos', 'Secretaría Académica', 'Sede 1']
   ];
   return `<div class="wrap fade"><div class="vhead">${crumb([['Contacto y horarios']])}<h1>Contacto y horarios</h1></div>
-    <div class="contact">${it.map(([i, t, v, s]) => `<div class="card"><div class="ico">${ic(i)}</div><div><small>${t}</small><b>${v}</b>${s ? `<small>${s}</small>` : ''}</div></div>`).join('')}</div></div>`;
+    ${ayudaSec()}<h2 class="sec">Más información</h2>
+    <div class="contact" style="margin-top:0">${it.map(([i, t, v, s]) => `<div class="card"><div class="ico">${ic(i)}</div><div><small>${t}</small><b>${v}</b>${s ? `<small>${s}</small>` : ''}</div></div>`).join('')}</div></div>`;
 }
 
 /* ---------- Buscador ---------- */
@@ -414,12 +539,12 @@ function results() {
   const cs = COSTOS.filter(c => toks.some(w => FUSEC.search(w).some(x => x.item.c === c)));
   if (!scored.length && !cs.length) {
     r.innerHTML = `<div class="empty"><b>No encontramos “${esc(query.trim())}”</b>Revisa cómo lo escribiste, prueba con una sola palabra o toca uno de los temas.
-      <div class="acts"><button data-w="">Ver todas las preguntas</button><button data-go="contacto">Contactar a Secretaría</button></div></div>`;
+      <div class="acts"><button data-w="">Ver todas las preguntas</button><button data-go="ayuda">No encontré lo que buscaba · Pedir ayuda</button></div></div>`;
     return;
   }
   r.innerHTML = `${scored.length ? `<div class="rhead"><h2>${scored.length} ${scored.length === 1 ? 'respuesta' : 'respuestas'}</h2><span>para “${esc(query.trim())}”</span></div>
       <div class="rlist">${scored.map((x, i) => rCard(x.p, i)).join('')}</div>` : ''}
-    ${cs.length ? `<div class="rhead" style="margin-top:1.6rem"><h2>Costos 2027</h2></div><div class="rcost">${cs.map(c => `<div><span>${hl(c.n)}</span><b>${peso(c.v)}</b></div>`).join('')}</div>` : ''}`;
+    ${cs.length ? `<div class="rhead" style="margin-top:1.6rem"><h2>Costos 2027</h2></div><div class="rcost">${cs.map(c => `<div><span>${hl(c.n)}</span><b>${peso(c.v)}</b></div>`).join('')}</div>` : ''}${pedirAyuda()}`;
   r.scrollTop = 0;
 }
 
@@ -433,6 +558,8 @@ function route() {
   else if (h === 'costos') html = costos();
   else if (h === 'contacto') html = contacto();
   else if (h === 'buscar') html = buscar();
+  else if (h === 'resultados') html = resultados();
+  else if (h === 'ayuda') html = ayuda();
   else if (h.startsWith('cat-')) html = categoria(h.slice(4));
   else if (h.startsWith('p-')) html = pregunta(h.slice(2));
   if (!html) { location.replace('#inicio'); return; }
@@ -441,6 +568,7 @@ function route() {
   document.body.classList.toggle('s', h === 'buscar');
   $('#bBack').hidden = $('#bHome').hidden = h === 'inicio';
   $('#bSearch').hidden = h === 'buscar';
+  if (h === 'resultados') llenarResultados();
   if (h === 'buscar') {
     const q = $('#q');
     if (BIG.matches && COARSE.matches) q.inputMode = 'none';   /* en el kiosco se usa el teclado propio */
@@ -492,7 +620,7 @@ setInterval(() => {
     let n = WARN_S; idle.hidden = false; $('#idleN').textContent = n;
     warnT = setInterval(() => {
       $('#idleN').textContent = --n;
-      if (n <= 0) { clearInterval(warnT); idle.hidden = true; query = ''; go('inicio'); }
+      if (n <= 0) { clearInterval(warnT); idle.hidden = true; query = ''; cerrarCalificar(); go('inicio'); }
     }, 1000);
   }
 }, 1000);
@@ -516,6 +644,138 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 /* Bloquea menú contextual y gestos de zoom en el kiosco */
 addEventListener('contextmenu', e => { if (COARSE.matches) e.preventDefault(); });
 addEventListener('gesturestart', e => e.preventDefault());
+
+/* ===================== Calificaciones ===================== */
+const KEY = 'kioscoCalificaciones';
+const CARAS = [
+  ['Muy mala', '#ef4444', 'M15 35q9-9 18 0'], ['Mala', '#f59e0b', 'M16 33q8-5 16 0'], ['Regular', '#facc15', 'M16 31h16'],
+  ['Buena', '#4ade80', 'M16 28q8 6 16 0'], ['Excelente', '#16a34a', 'M13 27q11 12 22 0']
+];
+const cara = i => `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="${CARAS[i][1]}"/><circle cx="17" cy="19" r="3" fill="#10243f"/><circle cx="31" cy="19" r="3" fill="#10243f"/><path d="${CARAS[i][2]}" fill="none" stroke="#10243f" stroke-width="3.2" stroke-linecap="round"/></svg>`;
+const cargar = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+const guardar = a => { try { localStorage.setItem(KEY, JSON.stringify(a.slice(-5000))); } catch (e) {} };
+
+function registrar(tipo, valor, p) {
+  const a = cargar();
+  a.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), t: new Date().toISOString(), tipo, valor,
+    pregunta: p ? p.q : '', tema: p ? catOf(p.cat).t : '', pantalla: typeof NOMBRE_PANTALLA === 'string' ? NOMBRE_PANTALLA : 'Kiosco', sent: false });
+  guardar(a); enviar();
+}
+const URL_C = typeof CALIFICACIONES_URL === 'string' ? CALIFICACIONES_URL.trim() : '';
+let enviando = false;
+async function enviar() {
+  if (!URL_C || enviando || !navigator.onLine) return;
+  const pend = cargar().filter(r => !r.sent).slice(0, 200);
+  if (!pend.length) return;
+  enviando = true;
+  try {
+    const r = await fetch(URL_C, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ items: pend.map(({ sent, ...x }) => x) }) });
+    const j = await r.json();
+    if (j.ok) { const ids = new Set(pend.map(x => x.id)); const b = cargar(); b.forEach(x => { if (ids.has(x.id)) x.sent = true; }); guardar(b); }
+  } catch (e) { /* sin conexión: se reintenta luego */ }
+  enviando = false;
+}
+addEventListener('online', enviar); setInterval(enviar, 60000); setTimeout(enviar, 3000);
+
+const rateCard = p => `<div class="rate" id="rate" data-p="${p.id}"><b>¿Te sirvió esta respuesta?</b><div>
+  <button data-util="Sí">${ic('up')} Sí, me sirvió</button><button data-util="No">${ic('down')} No</button></div></div>`;
+
+function votarRespuesta(btn) {
+  const box = btn.closest('#rate'), p = pOf(box.dataset.p), v = btn.dataset.util;
+  registrar('Respuesta', v, p);
+  box.innerHTML = v === 'Sí'
+    ? `<b>¡Gracias por tu opinión!</b><p>Nos alegra haberte ayudado. ¿Nos regalas 2 segundos más?</p><div><button class="yes" data-open-rate>${ic('star')} Calificar el kiosco</button></div>`
+    : `<b>Gracias, lo vamos a mejorar.</b><p>Si necesitas ayuda, acércate a Secretaría Académica o llama al ${CONTACTO.tel} ${CONTACTO.ext}.</p><div><button class="yes" data-go="ayuda">${ic('phone')} Pedir ayuda</button></div>`;
+}
+
+let rateT = null;
+function abrirCalificar() {
+  clearTimeout(rateT);
+  $('#rateIn').innerHTML = `<h2 id="rateT">¿Cómo te pareció este kiosco?</h2><p>Toca una carita. Tu calificación es anónima.</p>
+    <div class="faces">${CARAS.map((c, i) => `<button data-cara="${i + 1}">${cara(i)}<span>${c[0]}</span></button>`).join('')}</div>`;
+  $('#rateM').hidden = false;
+}
+function cerrarCalificar() { clearTimeout(rateT); $('#rateM').hidden = true; }
+function votarKiosco(btn) {
+  const n = +btn.dataset.cara;
+  btn.classList.add('on');
+  registrar('Experiencia', n, null);
+  $('#rateIn').innerHTML = `<div style="width:6rem;margin:0 auto 1rem">${cara(n - 1)}</div><h2 id="rateT">¡Gracias por calificarnos!</h2><p class="ok">Tu opinión nos ayuda a mejorar la atención.</p>`;
+  rateT = setTimeout(() => { cerrarCalificar(); go('inicio'); }, 2600);
+}
+$('#bRate').onclick = abrirCalificar;
+$('#rateX').onclick = cerrarCalificar;
+$('#rateM').addEventListener('click', e => { if (e.target.id === 'rateM') cerrarCalificar(); });
+document.addEventListener('click', e => {
+  const u = e.target.closest('[data-util]'); if (u) return votarRespuesta(u);
+  const c = e.target.closest('[data-cara]'); if (c) return votarKiosco(c);
+  if (e.target.closest('[data-open-rate]')) abrirCalificar();
+});
+
+/* Entrada oculta a resultados: mantener presionado el logo 3 segundos (o abrir #resultados) */
+let lp = null;
+$('#brand').addEventListener('pointerdown', () => { lp = setTimeout(() => go('resultados'), 3000); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => $('#brand').addEventListener(ev, () => clearTimeout(lp)));
+
+/* ---------- Página de resultados ---------- */
+function resultados() {
+  return `<div class="wrap fade"><div class="vhead">${crumb([['Resultados']])}<h1>Resultados de calificaciones</h1>
+    <div id="rsrc"></div></div><div id="rbody"><p class="fine">Cargando…</p></div></div>`;
+}
+let ultimas = [];
+async function llenarResultados() {
+  let rows = cargar(), src = 'Datos guardados en esta pantalla';
+  if (URL_C) {
+    $('#rsrc').innerHTML = `<span class="src">Consultando Google Sheets…</span>`;
+    try { const j = await (await fetch(URL_C)).json(); if (j.ok) { rows = j.rows; src = 'Todas las pantallas · Google Sheets'; } }
+    catch (e) { src = 'Sin conexión a Google Sheets · datos de esta pantalla'; }
+  }
+  if (location.hash !== '#resultados') return;
+  ultimas = rows;
+  $('#rsrc').innerHTML = `<span class="src">${ic('chart')} ${esc(src)}</span>`;
+  const exp = rows.filter(r => r.tipo === 'Experiencia').map(r => +r.valor).filter(v => v >= 1 && v <= 5);
+  const resp = rows.filter(r => r.tipo === 'Respuesta');
+  const si = resp.filter(r => r.valor === 'Sí').length;
+  const prom = exp.length ? exp.reduce((a, b) => a + b, 0) / exp.length : 0;
+  const hoy = new Date().toDateString();
+  const nHoy = rows.filter(r => new Date(r.t).toDateString() === hoy).length;
+  const dist = [5, 4, 3, 2, 1].map(n => [n, exp.filter(v => v === n).length]);
+  const maxD = Math.max(1, ...dist.map(d => d[1]));
+  const porP = {};
+  resp.forEach(r => { const k = r.pregunta || '(sin pregunta)'; (porP[k] = porP[k] || { q: k, tema: r.tema, si: 0, no: 0 }); r.valor === 'Sí' ? porP[k].si++ : porP[k].no++; });
+  const lista = Object.values(porP).sort((a, b) => b.no - a.no || (b.si + b.no) - (a.si + a.no));
+  const color = pct => pct >= 75 ? '#16a34a' : pct >= 50 ? '#f59e0b' : '#ef4444';
+  if (!rows.length) {
+    $('#rbody').innerHTML = `<div class="empty" style="margin-top:1.4rem"><b>Todavía no hay calificaciones</b>Cuando los estudiantes califiquen el kiosco o las respuestas, aquí verás los resultados.</div>`;
+    return;
+  }
+  $('#rbody').innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><small>Calificación del kiosco</small><b>${exp.length ? prom.toFixed(1).replace('.', ',') : '—'}<span style="font-size:1.1rem"> / 5</span></b><span>${exp.length} ${exp.length === 1 ? 'calificación' : 'calificaciones'}</span></div>
+      <div class="kpi"><small>Respuestas que sirvieron</small><b>${resp.length ? Math.round(si / resp.length * 100) + ' %' : '—'}</b><span>${si} de ${resp.length} votos</span></div>
+      <div class="kpi"><small>Calificaciones hoy</small><b>${nHoy}</b><span>${rows.length} en total</span></div>
+    </div>
+    <div class="ans" style="grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)">
+      <div class="card"><h3 style="margin:0 0 1rem;font-size:1.1rem">¿Cómo califican el kiosco?</h3><div class="dist">
+        ${dist.map(([n, c]) => `<div><span style="display:flex;align-items:center;gap:.5rem"><span style="width:1.6rem">${cara(n - 1)}</span>${CARAS[n - 1][0]}</span><i><em style="width:${c / maxD * 100}%;background:${CARAS[n - 1][1]}"></em></i><b>${c}</b></div>`).join('')}
+      </div></div>
+      <div class="card"><h3 style="margin:0 0 .6rem;font-size:1.1rem">¿Qué respuestas sirven?</h3>
+        ${lista.length ? `<div class="scroll"><table class="t"><thead><tr><th>Pregunta</th><th style="text-align:right">Sí</th><th style="text-align:right">No</th><th style="text-align:right">Útil</th></tr></thead><tbody>
+        ${lista.map(x => { const pct = Math.round(x.si / (x.si + x.no) * 100); return `<tr><td>${esc(String(x.q))}<br><small style="color:var(--mute)">${esc(String(x.tema || ''))}</small></td><td class="n">${x.si}</td><td class="n">${x.no}</td><td class="n"><span class="pct" style="background:${color(pct)}">${pct} %</span></td></tr>`; }).join('')}
+        </tbody></table></div>` : '<p class="fine">Aún no hay votos en las respuestas.</p>'}
+      </div>
+    </div>
+    <div class="acts2"><button id="csv">${ic('install')} Descargar Excel (CSV)</button><button class="ghost" data-go="inicio">${ic('home')} Volver al inicio</button></div>
+    <p class="fine">Ordenado por las respuestas con más “No”, que son las que conviene mejorar primero.</p>`;
+  $('#csv').onclick = () => {
+    const head = ['Fecha', 'Tipo', 'Valor', 'Pregunta', 'Tema', 'Pantalla'];
+    const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const csv = '\ufeff' + [head.join(';'), ...ultimas.map(r => [new Date(r.t).toLocaleString('es-CO'), r.tipo, r.valor, r.pregunta, r.tema, r.pantalla].map(q).join(';'))].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'calificaciones-kiosco.csv'; a.click();
+  };
+}
 
 route();
 }

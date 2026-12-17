@@ -3,14 +3,21 @@
    Fuente: "Área de Secretaría Académica" y "Costos Educativos 2027". */
 
 const CONTACTO = {
-  tel: '369 7600',
-  ext: 'ext. 1621 · 1622 · 1623',
+  tel: '(605) 369 7600',
+  ext: 'ext. 1623 · 1622 · 1621',
   servicio: '301 674 8078',
   informatica: '301 675 0073',
   correo: 'secretaria.academica@centroinca.com',
   horario: 'Lunes a viernes, 8:00 a. m. a 5:20 p. m., jornada continua',
   sede: 'Secretaría Académica · Sede 1'
 };
+
+/* Sección "Estamos para ayudarte" */
+const AYUDA = [
+  { ic: 'phone', t: 'Secretaría Académica', v: '(605) 369 7600', s: 'Extensiones 1623, 1622 y 1621.', btn: 'Llamar', href: 'tel:+576053697600' },
+  { ic: 'mail', t: 'Correo de Secretaría', v: 'secretaria.academica@centroinca.com', s: 'Para trámites con documentos, escribe desde el correo que tienes registrado.', btn: 'Enviar correo', href: 'mailto:secretaria.academica@centroinca.com' },
+  { ic: 'phone', t: 'Servicio al Cliente', v: '301 674 8078', s: 'Orientación si tienes problemas para solicitar tu grado.', btn: 'Llamar', href: 'tel:+573016748078' }
+];
 
 const LINKS = {
   solicitud: { label: 'Solicitud de estudiantes', url: 'https://centroinca.com/centroinca/solicitud-estudiantes/' },
