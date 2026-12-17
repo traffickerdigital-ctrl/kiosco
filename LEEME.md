@@ -10,6 +10,7 @@ Sitio web para pantalla táctil, instalable como aplicación (PWA) y funciona si
 - `.github/workflows/deploy.yml` – publica solo en GitHub Pages.
 - `sw.js` – modo sin conexión. **Suba `VERSION`** (kiosco-v2, v3…) cada vez que cambie algo.
 - `manifest.webmanifest` e `icons/` – instalación como app.
+- `img/` – logo de Centro INCA (azul, blanco) y águila del fondo.
 
 ## Publicar en GitHub Pages (gratis, con HTTPS)
 1. Cree un repositorio en GitHub (por ejemplo `kiosco-secretaria`) y suba **todo** el contenido de esta carpeta, incluida la carpeta oculta `.github`, a la rama `main`.
