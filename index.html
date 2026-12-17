@@ -340,7 +340,7 @@ table.t td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowr
   <button id="bBack" class="pri" hidden><svg class="i"><use href="#i-back"/></svg><span>Atrás</span></button>
   <button id="bHome" hidden><svg class="i"><use href="#i-home"/></svg><span>Inicio</span></button>
   <button id="bSearch"><svg class="i"><use href="#i-search"/></svg><span>Buscar</span></button>
-  <button id="bRate" class="star"><svg class="i"><use href="#i-star"/></svg><span>Califica el kiosco</span></button>
+  <button id="bRate" class="star"><svg class="i"><use href="#i-star"/></svg><span>Califica nuestro servicio</span></button>
   <div class="sp"></div>
   <button id="bInstall" class="sm" hidden><svg class="i"><use href="#i-install"/></svg><span>Instalar app</span></button>
   <button id="bFull" class="sm" title="Pantalla completa"><svg class="i"><use href="#i-full"/></svg><span>Pantalla completa</span></button>
@@ -684,14 +684,14 @@ function votarRespuesta(btn) {
   const box = btn.closest('#rate'), p = pOf(box.dataset.p), v = btn.dataset.util;
   registrar('Respuesta', v, p);
   box.innerHTML = v === 'Sí'
-    ? `<b>¡Gracias por tu opinión!</b><p>Nos alegra haberte ayudado. ¿Nos regalas 2 segundos más?</p><div><button class="yes" data-open-rate>${ic('star')} Calificar el kiosco</button></div>`
+    ? `<b>¡Gracias por tu opinión!</b><p>Nos alegra haberte ayudado. ¿Nos regalas 2 segundos más?</p><div><button class="yes" data-open-rate>${ic('star')} Calificar el servicio</button></div>`
     : `<b>Gracias, lo vamos a mejorar.</b><p>Si necesitas ayuda, acércate a Secretaría Académica o llama al ${CONTACTO.tel} ${CONTACTO.ext}.</p><div><button class="yes" data-go="ayuda">${ic('phone')} Pedir ayuda</button></div>`;
 }
 
 let rateT = null;
 function abrirCalificar() {
   clearTimeout(rateT);
-  $('#rateIn').innerHTML = `<h2 id="rateT">¿Cómo te pareció este kiosco?</h2><p>Toca una carita. Tu calificación es anónima.</p>
+  $('#rateIn').innerHTML = `<h2 id="rateT">¿Cómo calificas nuestro servicio?</h2><p>Cuéntanos cómo te atendió Secretaría Académica. Toca una carita, es anónimo.</p>
     <div class="faces">${CARAS.map((c, i) => `<button data-cara="${i + 1}">${cara(i)}<span>${c[0]}</span></button>`).join('')}</div>`;
   $('#rateM').hidden = false;
 }
@@ -699,8 +699,8 @@ function cerrarCalificar() { clearTimeout(rateT); $('#rateM').hidden = true; }
 function votarKiosco(btn) {
   const n = +btn.dataset.cara;
   btn.classList.add('on');
-  registrar('Experiencia', n, null);
-  $('#rateIn').innerHTML = `<div style="width:6rem;margin:0 auto 1rem">${cara(n - 1)}</div><h2 id="rateT">¡Gracias por calificarnos!</h2><p class="ok">Tu opinión nos ayuda a mejorar la atención.</p>`;
+  registrar('Servicio', n, null);
+  $('#rateIn').innerHTML = `<div style="width:6rem;margin:0 auto 1rem">${cara(n - 1)}</div><h2 id="rateT">¡Gracias por calificarnos!</h2><p class="ok">Tu opinión nos ayuda a mejorar nuestro servicio.</p>`;
   rateT = setTimeout(() => { cerrarCalificar(); go('inicio'); }, 2600);
 }
 $('#bRate').onclick = abrirCalificar;
@@ -733,7 +733,7 @@ async function llenarResultados() {
   if (location.hash !== '#resultados') return;
   ultimas = rows;
   $('#rsrc').innerHTML = `<span class="src">${ic('chart')} ${esc(src)}</span>`;
-  const exp = rows.filter(r => r.tipo === 'Experiencia').map(r => +r.valor).filter(v => v >= 1 && v <= 5);
+  const exp = rows.filter(r => (r.tipo === 'Servicio' || r.tipo === 'Experiencia')).map(r => +r.valor).filter(v => v >= 1 && v <= 5);
   const resp = rows.filter(r => r.tipo === 'Respuesta');
   const si = resp.filter(r => r.valor === 'Sí').length;
   const prom = exp.length ? exp.reduce((a, b) => a + b, 0) / exp.length : 0;
@@ -746,17 +746,17 @@ async function llenarResultados() {
   const lista = Object.values(porP).sort((a, b) => b.no - a.no || (b.si + b.no) - (a.si + a.no));
   const color = pct => pct >= 75 ? '#16a34a' : pct >= 50 ? '#f59e0b' : '#ef4444';
   if (!rows.length) {
-    $('#rbody').innerHTML = `<div class="empty" style="margin-top:1.4rem"><b>Todavía no hay calificaciones</b>Cuando los estudiantes califiquen el kiosco o las respuestas, aquí verás los resultados.</div>`;
+    $('#rbody').innerHTML = `<div class="empty" style="margin-top:1.4rem"><b>Todavía no hay calificaciones</b>Cuando los estudiantes califiquen el servicio o las respuestas, aquí verás los resultados.</div>`;
     return;
   }
   $('#rbody').innerHTML = `
     <div class="kpis">
-      <div class="kpi"><small>Calificación del kiosco</small><b>${exp.length ? prom.toFixed(1).replace('.', ',') : '—'}<span style="font-size:1.1rem"> / 5</span></b><span>${exp.length} ${exp.length === 1 ? 'calificación' : 'calificaciones'}</span></div>
+      <div class="kpi"><small>Calificación del servicio</small><b>${exp.length ? prom.toFixed(1).replace('.', ',') : '—'}<span style="font-size:1.1rem"> / 5</span></b><span>${exp.length} ${exp.length === 1 ? 'calificación' : 'calificaciones'}</span></div>
       <div class="kpi"><small>Respuestas que sirvieron</small><b>${resp.length ? Math.round(si / resp.length * 100) + ' %' : '—'}</b><span>${si} de ${resp.length} votos</span></div>
       <div class="kpi"><small>Calificaciones hoy</small><b>${nHoy}</b><span>${rows.length} en total</span></div>
     </div>
     <div class="ans" style="grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)">
-      <div class="card"><h3 style="margin:0 0 1rem;font-size:1.1rem">¿Cómo califican el kiosco?</h3><div class="dist">
+      <div class="card"><h3 style="margin:0 0 1rem;font-size:1.1rem">¿Cómo califican el servicio?</h3><div class="dist">
         ${dist.map(([n, c]) => `<div><span style="display:flex;align-items:center;gap:.5rem"><span style="width:1.6rem">${cara(n - 1)}</span>${CARAS[n - 1][0]}</span><i><em style="width:${c / maxD * 100}%;background:${CARAS[n - 1][1]}"></em></i><b>${c}</b></div>`).join('')}
       </div></div>
       <div class="card"><h3 style="margin:0 0 .6rem;font-size:1.1rem">¿Qué respuestas sirven?</h3>

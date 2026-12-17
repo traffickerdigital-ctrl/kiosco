@@ -38,7 +38,7 @@ La PWA y el modo sin conexión requieren HTTPS (o `localhost` para pruebas: `pyt
 
 ## Calificaciones
 - Cada respuesta pregunta **"¿Te sirvió esta respuesta?" (Sí / No)**.
-- El botón amarillo **"Califica el kiosco"** pide una calificación de 1 a 5 con caritas.
+- El botón amarillo **"Califica nuestro servicio"** pide una calificación de 1 a 5 con caritas sobre la atención de Secretaría Académica.
 - **Ver resultados:** mantenga presionado el **logo durante 3 segundos** (o abra `.../#resultados`).
   Muestra el promedio, la distribución de caritas, las respuestas que más fallan y permite **descargar Excel (CSV)**.
 
