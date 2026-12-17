@@ -456,9 +456,13 @@ function costos() {
 
 /* ---------- Pedir ayuda ---------- */
 const pedirAyuda = () => `<div class="needhelp">${ic('phone')}<div><b>¿No encontraste lo que buscabas?</b><span>Te ayudamos a comunicarte con el área indicada.</span></div><button data-go="ayuda">Pedir ayuda</button></div>`;
+const AY = typeof AYUDA !== 'undefined' ? AYUDA : [
+  { ic: 'phone', t: 'Secretaría Académica', v: '(605) 369 7600', s: 'Extensiones 1623, 1622 y 1621.', btn: 'Llamar', href: 'tel:+576053697600' },
+  { ic: 'mail', t: 'Correo de Secretaría', v: 'secretaria.academica@centroinca.com', s: 'Para trámites con documentos, escribe desde el correo que tienes registrado.', btn: 'Enviar correo', href: 'mailto:secretaria.academica@centroinca.com' },
+  { ic: 'phone', t: 'Servicio al Cliente', v: '301 674 8078', s: 'Orientación si tienes problemas para solicitar tu grado.', btn: 'Llamar', href: 'tel:+573016748078' }];
 const ayudaSec = () => `<section class="help"><span class="lbl">Estamos para ayudarte</span><h2>¿Necesitas orientación?</h2>
   <p>Comunícate directamente con el área indicada si tu caso requiere una revisión personal.</p>
-  <div class="hcards">${AYUDA.map(a => `<div class="hc"><span class="hi">${ic(a.ic)}</span><small>${a.t}</small><b${a.href.startsWith('mailto') ? ' class="mail"' : ''}>${a.v.replace('@', '@<wbr>')}</b><p>${a.s}</p>
+  <div class="hcards">${AY.map(a => `<div class="hc"><span class="hi">${ic(a.ic)}</span><small>${a.t}</small><b${a.href.startsWith('mailto') ? ' class="mail"' : ''}>${a.v.replace('@', '@<wbr>')}</b><p>${a.s}</p>
     <div class="row"><a class="hbtn" href="${a.href}">${a.btn} ↗</a>${BIG.matches && QR[a.href] ? `<span class="qrs">${QR[a.href]}Escanea con tu celular</span>` : ''}</div></div>`).join('')}</div></section>`;
 function ayuda() {
   return `<div class="wrap fade"><div class="vhead">${crumb([['Pedir ayuda']])}<h1>Pedir ayuda</h1></div>${ayudaSec()}</div>`;
@@ -554,6 +558,7 @@ function setQuery(v) { query = v; const q = $('#q'); if (q && q.value !== v) q.v
 function route() {
   const h = location.hash.slice(1) || 'inicio';
   let html = null;
+  try {
   if (h === 'inicio') html = home();
   else if (h === 'costos') html = costos();
   else if (h === 'contacto') html = contacto();
@@ -562,7 +567,8 @@ function route() {
   else if (h === 'ayuda') html = ayuda();
   else if (h.startsWith('cat-')) html = categoria(h.slice(4));
   else if (h.startsWith('p-')) html = pregunta(h.slice(2));
-  if (!html) { location.replace('#inicio'); return; }
+  } catch (err) { console.error(err); html = null; }
+  if (!html) { if (h !== 'inicio') location.replace('#inicio'); return; }
   app.innerHTML = html;
   scrollTo(0, 0);
   document.body.classList.toggle('s', h === 'buscar');
@@ -638,7 +644,10 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e;
 $('#bInstall').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#bInstall').hidden = true; };
 addEventListener('appinstalled', () => { $('#bInstall').hidden = true; });
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  const habia = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+  /* Cuando llega una versión nueva, recarga una vez para usarla completa */
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (habia && !window.__recargado) { window.__recargado = true; location.reload(); } });
 }
 
 /* Bloquea menú contextual y gestos de zoom en el kiosco */
