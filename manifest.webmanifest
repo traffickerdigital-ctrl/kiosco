@@ -1,0 +1,19 @@
+{
+  "name": "Secretaría Académica · Centro INCA",
+  "short_name": "Secretaría INCA",
+  "description": "Kiosco de autoservicio: respuestas de Secretaría Académica para estudiantes.",
+  "lang": "es-CO",
+  "start_url": "./index.html#inicio",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0b3d91",
+  "theme_color": "#0b3d91",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

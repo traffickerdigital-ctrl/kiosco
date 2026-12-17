@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Kiosco Secretaría Académica</title>
+<meta name="claude:search" content="Kiosco táctil de autoservicio para estudiantes con respuestas de Secretaría Académica: solicitudes, certificados, recuperaciones y diferidos, grados, duplicados, curso de informática, devoluciones, costos 2027 y contacto. Botones grandes, buscador con teclado en pantalla y códigos QR para abrir los enlaces en el celular. Se instala como aplicación (PWA) y funciona sin conexión.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b3d91">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Secretaría INCA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --blue:#0b3d91;--blue2:#082d6b;--sun:#ffc629;
+  --bg:light-dark(#ffffff,#0c1526);--panel:light-dark(#eef3fb,#14213a);--line:light-dark(#d5dfee,#24365a);
+  --ink:light-dark(#0a1f44,#eaf0fb);--mute:light-dark(#4a5d80,#a6b6d3);--link:light-dark(#0b3d91,#9cc0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{font-size:clamp(16px,0.55vw + 10px,24px);height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:1rem/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;
+  user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+b{font-weight:700}
+input{user-select:text;-webkit-user-select:text}
+.wrap{width:100%;max-width:1500px;margin:0 auto;padding-inline:clamp(16px,3vw,48px)}
+
+/* Barra superior */
+header{background:var(--blue);color:#fff}
+header .wrap{display:flex;align-items:center;gap:1rem;min-height:4.2rem}
+.brand{display:flex;align-items:center;gap:.75rem;font-weight:700;font-size:1.15rem;line-height:1.1}
+.mark{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--sun);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:1.6rem}
+.brand small{display:block;font-weight:500;opacity:.8;font-size:.8rem}
+#clock{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;line-height:1.15}
+#clock b{font-size:1.5rem;display:block;white-space:nowrap}#clock span{font-size:.8rem;opacity:.85}
+
+main{flex:1;padding-bottom:6.5rem}
+
+/* Portada */
+.hero{background:var(--blue);color:#fff;padding:2.2rem 0 2.6rem;border-bottom:.5rem solid var(--sun)}
+.hero h1{font-size:clamp(2rem,3.2vw,3.3rem);line-height:1.05;margin:0 0 1.3rem;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.sbox{display:flex;align-items:center;gap:.8rem;background:#fff;color:#0a1f44;border-radius:1.1rem;padding:0 1.2rem;min-height:4.4rem;width:100%;max-width:56rem;font-size:1.25rem;box-shadow:0 .4rem 1.4rem rgb(0 0 0/.25);text-align:left}
+.sbox svg{color:var(--blue);width:1.7em;height:1.7em}
+.sbox input{flex:1;border:0;outline:0;font:inherit;background:none;color:inherit;min-height:3.6rem}
+.sbox span{color:#5a6b8c}
+.pop{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.pop button{background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.3);border-radius:2rem;padding:.6rem 1.1rem;font-size:.95rem;min-height:2.9rem;text-align:left}
+.pop button:active{background:var(--sun);color:var(--blue)}
+
+h2.sec{font-size:1.5rem;margin:2rem 0 1rem;line-height:1.1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1rem}
+.tile{display:flex;align-items:center;gap:1.1rem;background:var(--panel);border:2px solid var(--line);border-radius:1.2rem;padding:1.3rem 1.3rem;text-align:left;min-height:7.2rem;transition:transform .12s}
+.tile:active{transform:scale(.97);border-color:var(--blue)}
+.tile .ico{width:3.8rem;height:3.8rem;border-radius:1rem;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+.tile .ico svg{width:2rem;height:2rem}
+.tile b{display:block;font-size:1.2rem;line-height:1.15;margin-bottom:.25rem}
+.tile span{color:var(--mute);font-size:.92rem;line-height:1.3;display:block}
+.tile.hl .ico{background:var(--sun);color:var(--blue)}
+
+/* Encabezado de vista */
+.vhead{padding:1.8rem 0 .4rem}
+.crumb{color:var(--mute);font-size:.95rem;margin-bottom:.4rem;display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.crumb button{color:var(--link);font-weight:600;padding:.3rem 0}
+.vhead h1{font-size:clamp(1.8rem,2.6vw,2.8rem);line-height:1.08;margin:0;font-weight:800;max-width:48ch}
+
+/* Lista de preguntas */
+.qlist{display:grid;gap:.8rem;margin-top:1.2rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,30rem),1fr))}
+.q{display:flex;align-items:center;gap:1rem;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:1rem;padding:1.1rem 1.2rem;min-height:5rem;font-size:1.12rem;font-weight:600;line-height:1.25}
+.q:active{border-color:var(--blue);transform:scale(.99)}
+.q svg{margin-left:auto;color:var(--link)}
+.q small{display:block;font-weight:500;color:var(--mute);font-size:.85rem;margin-top:.2rem}
+
+/* Respuesta */
+.ans{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.6rem;margin-top:1.4rem;align-items:start}
+@media(max-width:900px){.ans{grid-template-columns:minmax(0,1fr)}}
+.card{overflow-wrap:anywhere;background:var(--panel);border:2px solid var(--line);border-radius:1.2rem;padding:clamp(1rem,2vw,1.5rem) clamp(1rem,2vw,1.6rem);font-size:1.12rem;line-height:1.55}
+.card p{margin:.4rem 0 .8rem}.card h4{margin:1rem 0 .3rem;font-size:1.15rem}
+.card>:first-child{margin-top:0}
+ol.steps{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.8rem;counter-reset:s}
+ol.steps li{counter-increment:s;display:flex;gap:1rem;align-items:flex-start}
+ol.steps li::before{content:counter(s);flex:none;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+ul.chk{list-style:none;padding:0;margin:.6rem 0 .8rem;display:grid;gap:.45rem}
+ul.chk li{padding-left:1.8rem;position:relative}
+ul.chk li::before{content:"";position:absolute;left:.2rem;top:.45em;width:.8rem;height:.45rem;border:solid var(--blue);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+:root[data-theme=dark] ul.chk li::before{border-color:var(--sun)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) ul.chk li::before{border-color:var(--sun)}}
+.nota{margin-top:1rem;background:light-dark(#fff6d6,#3a3010);border-left:.4rem solid var(--sun);border-radius:.6rem;padding:.9rem 1.1rem;font-size:1rem}
+.tels{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.8rem}
+.tels div{background:var(--bg);border-radius:.8rem;padding:.8rem 1.1rem;flex:1 1 14rem}
+.tels small{display:block;color:var(--mute);font-size:.85rem}.tels b{font-size:1.5rem;display:block}
+.side{display:grid;gap:1rem}
+.side h3{margin:0 0 .6rem;font-size:1rem;color:var(--mute);font-weight:600}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.6rem 0;border-top:1px solid var(--line)}
+.price:first-of-type{border-top:0}
+.price b{font-size:1.45rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qr{display:flex;gap:1.1rem;align-items:center}
+.qr svg{width:9rem;height:9rem;flex:none;border-radius:.6rem}
+.qr b{display:block;font-size:1.05rem;line-height:1.25}
+.qr span{display:block;color:var(--mute);font-size:.85rem;margin:.3rem 0;overflow-wrap:anywhere}
+.qr a{color:var(--link);font-weight:600;font-size:.95rem}
+.more{margin-top:2.2rem}
+
+/* Costos */
+.costs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,24rem),1fr));gap:.8rem;margin-top:1.4rem}
+.cost{background:var(--panel);border:2px solid var(--line);border-radius:1rem;padding:1rem 1.2rem}
+.cost div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.cost span{font-size:1.05rem;font-weight:600;line-height:1.25}
+.cost b{font-size:1.6rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:.45rem;border-radius:1rem;background:var(--line);margin-top:.6rem;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:1rem}
+:root[data-theme=dark] .bar i{background:var(--sun)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i{background:var(--sun)}}
+.fine{color:var(--mute);font-size:.9rem;margin-top:1rem}
+
+/* Contacto */
+.contact{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr));gap:1rem;margin-top:1.4rem}
+.contact .card{display:flex;gap:1rem;align-items:flex-start}
+.contact .ico{width:3.2rem;height:3.2rem;border-radius:.9rem;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+.contact small{display:block;color:var(--mute);font-size:.9rem}
+.contact b{display:block;font-size:1.4rem;line-height:1.2;overflow-wrap:anywhere}
+
+/* Buscador */
+.sres{margin-top:1rem}
+.empty{color:var(--mute);font-size:1.1rem;padding:1.5rem 0}
+mark{background:var(--sun);color:#0a1f44;border-radius:.2rem;padding:0 .1rem}
+
+/* Barra inferior */
+nav.bot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav.bot .wrap{display:flex;gap:.8rem;align-items:center;min-height:5.4rem}
+nav.bot button{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.1rem;border-radius:1rem;padding:0 1.4rem;min-height:3.8rem;background:var(--panel);border:2px solid var(--line)}
+nav.bot button.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+nav.bot button:active{transform:scale(.97)}
+nav.bot .sp{flex:1}
+nav.bot .sm{padding:0 1rem;font-size:.95rem}
+[hidden]{display:none!important}
+
+/* Teclado en pantalla */
+#kb{position:fixed;left:0;right:0;bottom:0;z-index:20;background:light-dark(#d9e1ee,#0a1222);padding:.8rem .8rem calc(.8rem + env(safe-area-inset-bottom));box-shadow:0 -.4rem 1.5rem rgb(0 0 0/.25);transform:translateY(105%);transition:transform .2s}
+#kb.on{transform:none}
+#kb .r{display:flex;gap:.5rem;justify-content:center;margin-bottom:.5rem;max-width:72rem;margin-inline:auto}
+#kb button{flex:1;max-width:5.4rem;min-height:3.7rem;border-radius:.7rem;background:light-dark(#fff,#1d2c4a);font-size:1.5rem;font-weight:600;box-shadow:0 2px 0 rgb(0 0 0/.18)}
+#kb button:active{background:var(--sun);color:#0a1f44}
+#kb .w2{max-width:9rem;flex:2;font-size:1.1rem}#kb .sp{max-width:34rem;flex:6;font-size:1.1rem}
+#kb .ok{background:var(--blue);color:#fff}
+body.kbon main{padding-bottom:24rem}
+
+/* Inactividad */
+#idle{position:fixed;inset:0;z-index:30;background:rgb(6 20 48/.85);display:grid;place-items:center;color:#fff;text-align:center;padding:2rem}
+#idle .box{max-width:34rem}
+#idle h2{font-size:2.4rem;margin:0 0 .5rem;line-height:1.1}
+#idle p{font-size:1.2rem;opacity:.9}
+#idle .n{font-size:5rem;font-weight:800;color:var(--sun);line-height:1;margin:1rem 0}
+#idle button{background:var(--sun);color:#0a1f44;font-weight:800;font-size:1.3rem;border-radius:1rem;padding:1.1rem 2.4rem;min-height:4rem}
+
+.fade{animation:f .25s ease-out}
+@keyframes f{from{opacity:0;transform:translateY(.6rem)}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}#kb{transition:none}.tile,.q{transition:none}}
+@media(max-width:600px){.brand small{display:none}#clock span{display:none}nav.bot button span{display:none}nav.bot button{padding:0 1.1rem}.qr svg{width:7rem;height:7rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><div class="mark">?</div><div>Secretaría Académica<small>Centro INCA · Autoservicio para estudiantes</small></div></div>
+  <div id="clock"><b>--:--</b><span></span></div>
+</div></header>
+
+<main id="app" aria-live="polite"><div class="wrap"><p>Cargando…</p></div></main>
+
+<nav class="bot"><div class="wrap">
+  <button id="bBack" class="pri" hidden><svg class="i"><use href="#i-back"/></svg><span>Atrás</span></button>
+  <button id="bHome" hidden><svg class="i"><use href="#i-home"/></svg><span>Inicio</span></button>
+  <button id="bSearch"><svg class="i"><use href="#i-search"/></svg><span>Buscar</span></button>
+  <div class="sp"></div>
+  <button id="bInstall" class="sm" hidden><svg class="i"><use href="#i-install"/></svg><span>Instalar app</span></button>
+  <button id="bFull" class="sm" title="Pantalla completa"><svg class="i"><use href="#i-full"/></svg><span>Pantalla completa</span></button>
+</div></nav>
+
+<div id="kb" aria-hidden="true"></div>
+<div id="idle" hidden><div class="box"><h2>¿Sigues ahí?</h2><p>Por privacidad, la pantalla volverá al inicio en</p><div class="n" id="idleN">10</div><button id="idleOk">Sí, sigo aquí</button></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 8v4l3 2"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5M22 10v6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><path d="M2 6h20v12H2zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 12h.01M18 12h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></symbol>
+</svg>
+
+<script src="data.js"></script>
+<script src="qr.js"></script>
+<script src="lib/fuse.basic.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const ic = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
+const peso = v => '$ ' + v.toLocaleString('es-CO');
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const strip = h => h.replace(/<[^>]+>/g, ' ');
+const catOf = id => CATEGORIAS.find(c => c.id === id);
+const costOf = id => COSTOS.find(c => c.id === id);
+const pOf = id => PREGUNTAS.find(p => p.id === id);
+const BIG = matchMedia('(min-width:900px)');
+const COARSE = matchMedia('(pointer:coarse)');
+let query = '';
+
+/* ---------- Vistas ---------- */
+const qBtn = (p, sub) => `<button class="q" data-go="p-${p.id}">${ic('doc')}<div>${hl(p.q)}${sub ? `<small>${catOf(p.cat).t}</small>` : ''}</div>${ic('next')}</button>`;
+
+function home() {
+  const pop = ['hacer-solicitud', 'entrega-certificados', 'requisitos-grados', 'diferido', 'inscripcion-informatica'];
+  return `<section class="hero"><div class="wrap fade">
+      <h1>Hola, <em>¿qué trámite</em><br>necesitas consultar?</h1>
+      <button class="sbox" data-go="buscar">${ic('search')}<span>Toca aquí y escribe tu pregunta…</span></button>
+      <div class="pop">${pop.map(id => `<button data-go="p-${id}">${pOf(id).q}</button>`).join('')}</div>
+    </div></section>
+    <div class="wrap fade"><h2 class="sec">Elige un tema</h2>
+    <div class="grid">${CATEGORIAS.map(c => `<button class="tile${c.vista ? ' hl' : ''}" data-go="${c.vista || 'cat-' + c.id}"><div class="ico">${ic(c.ic)}</div><div><b>${c.t}</b><span>${c.d}</span></div></button>`).join('')}</div></div>`;
+}
+
+function crumb(items) {
+  return `<div class="crumb"><button data-go="inicio">Inicio</button>${items.map(([t, go]) => ` › ${go ? `<button data-go="${go}">${t}</button>` : `<span>${t}</span>`}`).join('')}</div>`;
+}
+
+function categoria(id) {
+  const c = catOf(id); if (!c) return null;
+  const ps = PREGUNTAS.filter(p => p.cat === id);
+  return `<div class="wrap fade"><div class="vhead">${crumb([[c.t]])}<h1>${c.t}</h1></div>
+    <div class="qlist">${ps.map(p => qBtn(p)).join('')}</div></div>`;
+}
+
+function pregunta(id) {
+  const p = pOf(id); if (!p) return null;
+  const c = catOf(p.cat);
+  const pasos = p.pasos ? `<ol class="steps">${p.pasos.map(s => `<li><div>${s}</div></li>`).join('')}</ol>` : '';
+  const a = p.a ? (/^\s*</.test(p.a) ? p.a : `<p>${p.a}</p>`) : '';
+  const costos = (p.costos || []).map(costOf);
+  const links = (p.links || []).map(k => LINKS[k]);
+  const side = [
+    costos.length && `<div class="card"><h3>Costo 2027</h3>${costos.map(k => `<div class="price"><span>${k.n}</span><b>${peso(k.v)}</b></div>`).join('')}</div>`,
+    links.length && `<div class="card"><h3>Escanea con tu celular</h3>${links.map(l => `<div class="qr">${QR[l.url] || ''}<div><b>${l.label}</b><span>${l.url.replace(/^https?:\/\//, '')}</span>${BIG.matches && COARSE.matches ? '' : `<a href="${l.url}" target="_blank" rel="noopener">Abrir enlace</a>`}</div></div>`).join('<div style="height:1rem"></div>')}</div>`
+  ].filter(Boolean).join('');
+  const otras = PREGUNTAS.filter(x => x.cat === p.cat && x.id !== p.id);
+  return `<div class="wrap fade"><div class="vhead">${crumb([[c.t, 'cat-' + c.id]])}<h1>${p.q}</h1></div>
+    <div class="ans"><div class="card">${pasos}${a}${p.nota ? `<div class="nota">${p.nota}</div>` : ''}</div>
+    ${side ? `<div class="side">${side}</div>` : ''}</div>
+    ${otras.length ? `<div class="more"><h2 class="sec">Otras preguntas de ${c.t.toLowerCase()}</h2><div class="qlist">${otras.map(x => qBtn(x)).join('')}</div></div>` : ''}</div>`;
+}
+
+function costos() {
+  const max = Math.max(...COSTOS.map(c => c.v));
+  const list = [...COSTOS].sort((a, b) => a.v - b.v);
+  return `<div class="wrap fade"><div class="vhead">${crumb([['Costos 2027']])}<h1>Costos educativos 2027</h1></div>
+    <div class="costs">${list.map(c => `<div class="cost"><div><span>${c.n}</span><b>${peso(c.v)}</b></div><div class="bar"><i style="width:${Math.max(3, c.v / max * 100).toFixed(1)}%"></i></div></div>`).join('')}</div>
+    <p class="fine">Valores académicos y administrativos ajustados para el año 2027.</p></div>`;
+}
+
+function contacto() {
+  const C = CONTACTO;
+  const it = [
+    ['phone', 'Secretaría Académica', C.tel, C.ext],
+    ['phone', 'Servicio al cliente', C.servicio, ''],
+    ['pc', 'Instructora de informática', C.informatica, 'Celular'],
+    ['mail', 'Correo electrónico', C.correo, 'Escribe desde tu correo registrado'],
+    ['clock', 'Horario de atención', 'Lunes a viernes', '8:00 a. m. a 5:20 p. m., jornada continua'],
+    ['pin', 'Dónde estamos', 'Secretaría Académica', 'Sede 1']
+  ];
+  return `<div class="wrap fade"><div class="vhead">${crumb([['Contacto y horarios']])}<h1>Contacto y horarios</h1></div>
+    <div class="contact">${it.map(([i, t, v, s]) => `<div class="card"><div class="ico">${ic(i)}</div><div><small>${t}</small><b>${v}</b>${s ? `<small>${s}</small>` : ''}</div></div>`).join('')}</div></div>`;
+}
+
+function buscar() {
+  return `<section class="hero"><div class="wrap">
+      <h1>Busca tu <em>pregunta</em></h1>
+      <label class="sbox">${ic('search')}<input id="q" type="search" autocomplete="off" placeholder="Ej.: certificado, grado, diferido…" value="${query.replace(/"/g, '&quot;')}"></label>
+    </div></section><div class="wrap"><div id="res" class="sres"></div></div>`;
+}
+
+function hl(t) {
+  const toks = norm(query).split(/\s+/).filter(w => w.length > 2);
+  if (!toks.length) return t;
+  const n = norm(t); let out = '', i = 0;
+  const marks = [];
+  toks.forEach(w => { let j = n.indexOf(w); while (j >= 0) { marks.push([j, j + w.length]); j = n.indexOf(w, j + 1); } });
+  marks.sort((a, b) => a[0] - b[0]).forEach(([a, b]) => { if (a < i) return; out += t.slice(i, a) + '<mark>' + t.slice(a, b) + '</mark>'; i = b; });
+  return out + t.slice(i);
+}
+
+const FUSE = new Fuse(PREGUNTAS.map(p => ({ p,
+  q: norm(p.q), k: norm(p.k), b: norm(strip((p.a || '') + (p.pasos || []).join(' ') + (p.nota || ''))) })),
+  { keys: [{ name: 'q', weight: 3 }, { name: 'k', weight: 2 }, { name: 'b', weight: 1 }],
+    includeScore: true, ignoreLocation: true, threshold: 0.34, minMatchCharLength: 3 });
+const FUSEC = new Fuse(COSTOS.map(c => ({ c, n: norm(c.n) })), { keys: ['n'], ignoreLocation: true, threshold: 0.3, minMatchCharLength: 3 });
+const STOP = new Set('que como cual con los las del para por una uno mis mas sin hay tengo puedo hago debo'.split(' '));
+function results() {
+  const r = $('#res'); if (!r) return;
+  const toks = norm(query).split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
+  if (!toks.length) {
+    r.innerHTML = `<h2 class="sec">Todas las preguntas</h2><div class="qlist">${PREGUNTAS.map(p => qBtn(p, 1)).join('')}</div>`; return;
+  }
+  /* Búsqueda difusa con Fuse.js: tolera errores de ortografía ("sertificado", "diferdo") */
+  const acc = new Map();
+  toks.forEach(w => FUSE.search(w).forEach(({ item, score }) => {
+    const a = acc.get(item.p) || { s: 0, hit: 0 }; a.s += 1 - score; a.hit++; acc.set(item.p, a);
+  }));
+  const scored = [...acc].map(([p, a]) => ({ p, s: a.s + a.hit })).sort((a, b) => b.s - a.s);
+  const cs = COSTOS.filter(c => toks.some(w => FUSEC.search(w).some(x => x.item.c === c)));
+  r.innerHTML = scored.length || cs.length
+    ? `${scored.length ? `<h2 class="sec">${scored.length} ${scored.length === 1 ? 'resultado' : 'resultados'}</h2><div class="qlist">${scored.map(x => qBtn(x.p, 1)).join('')}</div>` : ''}
+       ${cs.length ? `<h2 class="sec">Costos 2027</h2><div class="costs">${cs.map(c => `<div class="cost"><div><span>${hl(c.n)}</span><b>${peso(c.v)}</b></div></div>`).join('')}</div>` : ''}`
+    : `<div class="empty">No encontramos respuestas para “${query.replace(/</g, '&lt;')}”. Prueba con otra palabra o <button data-go="contacto" style="color:var(--link);font-weight:700">contacta a Secretaría Académica</button>.</div>`;
+}
+
+/* ---------- Navegación por #hash ---------- */
+const hist = [];
+function route() {
+  const h = location.hash.slice(1) || 'inicio';
+  let html = null;
+  if (h === 'inicio') html = home();
+  else if (h === 'costos') html = costos();
+  else if (h === 'contacto') html = contacto();
+  else if (h === 'buscar') html = buscar();
+  else if (h.startsWith('cat-')) html = categoria(h.slice(4));
+  else if (h.startsWith('p-')) html = pregunta(h.slice(2));
+  if (!html) { location.replace('#inicio'); return; }
+  app.innerHTML = html;
+  scrollTo(0, 0);
+  $('#bBack').hidden = $('#bHome').hidden = h === 'inicio';
+  $('#bSearch').hidden = h === 'buscar';
+  if (h === 'buscar') {
+    const q = $('#q');
+    q.inputMode = useKb() ? 'none' : 'search';
+    q.addEventListener('input', () => { query = q.value; results(); });
+    q.addEventListener('focus', () => useKb() && kb(true));
+    results();
+    setTimeout(() => q.focus(), 60);
+  } else kb(false);
+}
+const go = h => { location.hash = h; };
+addEventListener('hashchange', route);
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go]');
+  if (t) { e.preventDefault(); if (t.dataset.go === 'buscar' && !location.hash.includes('buscar')) query = ''; go(t.dataset.go); }
+});
+$('#bHome').onclick = () => go('inicio');
+$('#bBack').onclick = () => history.length > 1 ? history.back() : go('inicio');
+$('#bSearch').onclick = () => { query = ''; go('buscar'); };
+
+/* ---------- Teclado en pantalla (pantallas grandes) ---------- */
+const useKb = () => BIG.matches;
+const ROWS = ['1234567890', 'qwertyuiop', 'asdfghjklñ', 'zxcvbnm'];
+const kbEl = $('#kb');
+kbEl.innerHTML = ROWS.map((r, i) => `<div class="r">${[...r].map(c => `<button data-k="${c}">${c}</button>`).join('')}${i === 3 ? '<button class="w2" data-k="del">⌫ Borrar</button>' : ''}</div>`).join('')
+  + `<div class="r"><button class="w2" data-k="clr">Limpiar</button><button class="sp" data-k=" ">espacio</button><button class="w2 ok" data-k="ok">Listo</button></div>`;
+kbEl.addEventListener('pointerdown', e => e.preventDefault());
+kbEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-k]'); if (!b) return;
+  const q = $('#q'); if (!q) return;
+  const k = b.dataset.k;
+  if (k === 'ok') { kb(false); q.blur(); return; }
+  q.value = k === 'del' ? q.value.slice(0, -1) : k === 'clr' ? '' : q.value + k;
+  query = q.value; results();
+});
+function kb(on) { kbEl.classList.toggle('on', on); kbEl.setAttribute('aria-hidden', !on); document.body.classList.toggle('kbon', on); }
+
+/* ---------- Reloj ---------- */
+function tick() {
+  const d = new Date();
+  $('#clock b').textContent = d.toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' });
+  $('#clock span').textContent = d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+tick(); setInterval(tick, 15000);
+
+/* ---------- Inactividad: vuelve al inicio (modo kiosco) ---------- */
+const IDLE_S = 75, WARN_S = 10;
+let last = Date.now(), warnT = null;
+const idle = $('#idle');
+['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(ev => addEventListener(ev, () => { last = Date.now(); }, { passive: true, capture: true }));
+setInterval(() => {
+  const away = (location.hash.slice(1) || 'inicio') !== 'inicio';
+  if (!BIG.matches || !away || !idle.hidden) return;
+  if ((Date.now() - last) / 1000 > IDLE_S) {
+    let n = WARN_S; idle.hidden = false; $('#idleN').textContent = n;
+    warnT = setInterval(() => {
+      $('#idleN').textContent = --n;
+      if (n <= 0) { clearInterval(warnT); idle.hidden = true; query = ''; kb(false); go('inicio'); }
+    }, 1000);
+  }
+}, 1000);
+$('#idleOk').onclick = () => { clearInterval(warnT); idle.hidden = true; last = Date.now(); };
+
+/* ---------- Pantalla completa ---------- */
+$('#bFull').onclick = async () => {
+  try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); } catch (e) {}
+};
+if (!document.fullscreenEnabled) $('#bFull').hidden = true;
+
+/* ---------- PWA: instalar + modo sin conexión ---------- */
+let deferred = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#bInstall').hidden = false; });
+$('#bInstall').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#bInstall').hidden = true; };
+addEventListener('appinstalled', () => { $('#bInstall').hidden = true; });
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+/* Bloquea menú contextual y gestos de zoom en el kiosco */
+addEventListener('contextmenu', e => { if (COARSE.matches) e.preventDefault(); });
+addEventListener('gesturestart', e => e.preventDefault());
+
+route();
+}
+</script>
+</body>
+</html>
